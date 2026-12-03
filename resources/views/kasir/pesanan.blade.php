@@ -7,9 +7,7 @@
 
 <div class="dashboard-header">
     <h1>Pesanan</h1>
-    <p>
-        Pesanan customer yang siap diambil.
-    </p>
+    <p>Pesanan customer yang siap diambil.</p>
 </div>
 
 @if (session('success'))
@@ -31,9 +29,7 @@
     <div class="card-header">
         <div>
             <h2>Pesanan Siap Diambil</h2>
-            <p>
-                Pesanan yang pembayarannya sudah dikonfirmasi.
-            </p>
+            <p>Pesanan yang pembayarannya sudah dikonfirmasi.</p>
         </div>
     </div>
 
@@ -47,6 +43,7 @@
                     <th>Jumlah</th>
                     <th>Total</th>
                     <th>Status</th>
+                    <th>Aksi</th>
                 </tr>
             </thead>
 
@@ -64,31 +61,17 @@
                             }}
                         </td>
 
-                        <td>
-                            {{ $item->user->nama ?? '-' }}
-                        </td>
+                        <td>{{ $item->user->nama ?? '-' }}</td>
+
+                        <td>{{ $item->produk->nama_produk ?? '-' }}</td>
 
                         <td>
-                            {{ $item->produk->nama_produk ?? '-' }}
-                        </td>
-
-                        <td>
-                            {{ number_format(
-                                $item->jumlah_liter,
-                                2,
-                                ',',
-                                '.'
-                            ) }}
+                            {{ number_format($item->jumlah_liter, 2, ',', '.') }}
                             L
                         </td>
 
                         <td>
-                            Rp{{ number_format(
-                                $item->total_harga,
-                                0,
-                                ',',
-                                '.'
-                            ) }}
+                            Rp{{ number_format($item->total_harga, 0, ',', '.') }}
                         </td>
 
                         <td>
@@ -96,10 +79,33 @@
                                 Menunggu Pengambilan
                             </span>
                         </td>
+
+                        <td>
+                            <form
+                                action="{{ route(
+                                    'kasir.pesanan.konfirmasi-pengambilan',
+                                    $item->id_pemesanan
+                                ) }}"
+                                method="POST"
+                                style="margin: 0;"
+                            >
+                                @csrf
+
+                                <button
+                                    type="submit"
+                                    class="quick-action"
+                                    onclick="return confirm(
+                                        'Pastikan BBM sudah diserahkan kepada pelanggan. Lanjutkan konfirmasi pengambilan?'
+                                    )"
+                                >
+                                    Konfirmasi Pengambilan
+                                </button>
+                            </form>
+                        </td>
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="6" style="text-align: center;">
+                        <td colspan="7" style="text-align: center;">
                             Tidak ada pesanan yang menunggu pengambilan.
                         </td>
                     </tr>
