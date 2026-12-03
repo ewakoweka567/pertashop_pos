@@ -2,7 +2,7 @@
 <html lang="id">
 
 <head>
-
+    <link rel="icon" type="image/png" href="{{ asset('favicon.png') }}">
     <meta charset="UTF-8">
 
     <meta
